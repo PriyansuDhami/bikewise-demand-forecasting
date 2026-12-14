@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.egg-info/
+data/raw/
+artifacts/
+reports/model.joblib
+reports/analysis.sqlite
+.env
+.DS_Store

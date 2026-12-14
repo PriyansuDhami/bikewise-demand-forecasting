@@ -1,0 +1,127 @@
+{
+  "dataset": {
+    "observed_rows": 17379,
+    "start": "2011-01-01 00:00:00",
+    "end": "2012-12-31 23:00:00",
+    "missing_clock_hours": 165,
+    "csv_sha256": "e03de4ee4ef4dc376ac6e04bf829673c6269e8eba5c60fa121640fa2f829504f"
+  },
+  "task": "rolling fixed 24-hour-ahead demand prediction",
+  "selected_on_validation_mae": "hist_gradient_15",
+  "validation": {
+    "median": {
+      "mae": 212.86446886446888,
+      "rmse": 282.2947096804209,
+      "wape": 0.7381715291031671,
+      "r2": -0.49436530874924944
+    },
+    "ridge": {
+      "mae": 58.35649014863926,
+      "rmse": 91.33619856175416,
+      "wape": 0.20236867052501,
+      "r2": 0.8435638343299607
+    },
+    "hist_gradient_15": {
+      "mae": 54.178782021659906,
+      "rmse": 84.10379971873287,
+      "wape": 0.18788121184912088,
+      "r2": 0.8673575507207963
+    },
+    "hist_gradient_31": {
+      "mae": 54.22983904562326,
+      "rmse": 83.335677965777,
+      "wape": 0.18805826742655726,
+      "r2": 0.8697693392385264
+    },
+    "seasonal_naive": {
+      "mae": 56.098443223443226,
+      "rmse": 98.17807091228981,
+      "wape": 0.19453821408270006,
+      "r2": 0.8192491754398876
+    }
+  },
+  "test": {
+    "model": {
+      "mae": 60.748435936480845,
+      "rmse": 93.17757223293233,
+      "wape": 0.2771414574159448,
+      "r2": 0.7863503450710433
+    },
+    "seasonal_naive": {
+      "mae": 72.03643911439114,
+      "rmse": 119.58602293712597,
+      "wape": 0.32863864584253966,
+      "r2": 0.6480829891110145
+    },
+    "median_baseline": {
+      "mae": 158.55166051660515,
+      "rmse": 216.5848244045774,
+      "wape": 0.7233311869499892,
+      "r2": -0.15434456160074306
+    }
+  },
+  "test_mae_reduction_vs_seasonal_pct": 15.669851698229243,
+  "paired_week_bootstrap": {
+    "mean_mae_gain": 11.288003177910298,
+    "ci95_low": 1.7811119646412372,
+    "ci95_high": 21.364300668459066,
+    "blocks": 14,
+    "resamples": 1000
+  },
+  "features": [
+    "hour_sin",
+    "hour_cos",
+    "weekday_sin",
+    "weekday_cos",
+    "month_sin",
+    "month_cos",
+    "hour",
+    "weekday",
+    "month",
+    "trend_days",
+    "holiday",
+    "workingday",
+    "lag_24",
+    "lag_48",
+    "lag_168",
+    "past_24h_mean",
+    "past_week_mean",
+    "past_week_std"
+  ],
+  "splits": {
+    "train": {
+      "rows": 12818,
+      "start": "2011-01-08 00:00:00",
+      "end": "2012-06-29 23:00:00"
+    },
+    "validation": {
+      "rows": 2184,
+      "start": "2012-07-01 00:00:00",
+      "end": "2012-09-29 23:00:00"
+    },
+    "test": {
+      "rows": 2168,
+      "start": "2012-10-01 00:00:00",
+      "end": "2012-12-31 23:00:00"
+    },
+    "final_fit": {
+      "rows": 15026,
+      "start": "2011-01-08 00:00:00",
+      "end": "2012-09-29 23:00:00"
+    }
+  },
+  "environment": {
+    "python": "3.12.10",
+    "sklearn": "1.9.1",
+    "pandas": "3.1.0",
+    "numpy": "2.5.4"
+  },
+  "limitations": [
+    "Historical 2011-2012 single-system benchmark, not current operations.",
+    "Rolling forecasts can observe earlier holdout outcomes once older than 24h; not a frozen-origin multi-day forecast.",
+    "Missing clock hours remain missing; they are not zero demand.",
+    "Calendar-only covariates and lagged counts; future observed weather excluded.",
+    "Calendar inputs assume holiday and working-day schedules known at origin.",
+    "Bootstrap describes this test period; it is not a guarantee of future performance."
+  ]
+}
